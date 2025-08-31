@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustEdge</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+        }
+
+        /* From Uiverse.io by JkHuger */
+        .card,
+        .card__chip {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card,
+        .card__chip-texture,
+        .card__texture {
+            animation-duration: 3s;
+            animation-timing-function: ease-in-out;
+            animation-iteration-count: infinite;
+        }
+
+        .card {
+            animation-name: rotate_500;
+            background-color: var(--primary);
+            background-image: radial-gradient(circle at 100% 0%, hsla(0, 0%, 100%, 0.08) 29.5%, hsla(0, 0%, 100%, 0) 30%),
+                radial-gradient(circle at 100% 0%, hsla(0, 0%, 100%, 0.08) 39.5%, hsla(0, 0%, 100%, 0) 40%),
+                radial-gradient(circle at 100% 0%, hsla(0, 0%, 100%, 0.08) 49.5%, hsla(0, 0%, 100%, 0) 50%);
+            border-radius: 0.5em;
+            box-shadow: 0 0 0 hsl(0, 0%, 80%),
+                0 0 0 hsl(0, 0%, 100%),
+                -0.2rem 0 0.75rem 0 hsla(0, 0%, 0%, 0.3);
+            color: hsl(0, 0%, 100%);
+            width: 10.3em;
+            height: 6.8em;
+            transform: translate3d(0, 0, 0);
+            scale: 2.4;
+        }
+
+        @media (max-width: 450px) {
+            .card {
+                scale: 1.7;
+            }
+        }
+
+        .card__info,
+        .card__chip-texture,
+        .card__texture {
+            position: absolute;
+        }
+
+        .card__chip-texture,
+        .card__texture {
+            animation-name: texture;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+        }
+
+        .card__info {
+            font: 0.75em/1 "DM Sans", sans-serif;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 0.75rem;
+            inset: 0;
+        }
+
+        .card__logo,
+        .card__number {
+            width: 100%;
+        }
+
+        .card__logo {
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        .card__chip {
+            background-image: linear-gradient(hsl(0, 0%, 70%), hsl(0, 0%, 80%));
+            border-radius: 0.2rem;
+            box-shadow: 0 0 0 0.05rem hsla(0, 0%, 0%, 0.5) inset;
+            width: 1.25rem;
+            height: 1.25rem;
+            transform: translate3d(0, 0, 0);
+        }
+
+        .card__chip-lines {
+            width: 100%;
+            height: auto;
+        }
+
+        .card__chip-texture {
+            background-image: linear-gradient(-80deg, hsla(0, 0%, 100%, 0), hsla(0, 0%, 100%, 0.6) 48% 52%, hsla(0, 0%, 100%, 0));
+        }
+
+        .card__type {
+            align-self: flex-end;
+            margin-left: auto;
+        }
+
+        .card__digit-group,
+        .card__exp-date,
+        .card__name {
+            background: linear-gradient(hsl(0, 0%, 100%), hsl(0, 0%, 85%) 15% 55%, hsl(0, 0%, 70%) 70%);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: "Courier Prime", monospace;
+            filter: drop-shadow(0 0.05rem hsla(0, 0%, 0%, 0.3));
+        }
+
+        .card__number {
+            font-size: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .card__valid-thru,
+        .card__name {
+            text-transform: uppercase;
+        }
+
+        .card__valid-thru,
+        .card__exp-date {
+            margin-bottom: 0.25rem;
+            width: 50%;
+        }
+
+        .card__valid-thru {
+            font-size: 0.3rem;
+            padding-right: 0.25rem;
+            text-align: right;
+        }
+
+        .card__exp-date,
+        .card__name {
+            font-size: 0.6rem;
+        }
+
+        .card__exp-date {
+            padding-left: 0.25rem;
+        }
+
+        .card__name {
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            width: 6.25rem;
+        }
+
+        .card__vendor,
+        .card__vendor:before,
+        .card__vendor:after {
+            position: absolute;
+        }
+
+        .card__vendor {
+            right: 0.375rem;
+            bottom: 0.375rem;
+            width: 2.55rem;
+            height: 1.5rem;
+        }
+
+        .card__vendor:before,
+        .card__vendor:after {
+            border-radius: 50%;
+            content: "";
+            display: block;
+            top: 0;
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+
+        .card__vendor:before {
+            background-color: #e71d1a;
+            left: 0;
+        }
+
+        .card__vendor:after {
+            background-color: #fa5e03;
+            box-shadow: -1.05rem 0 0 #f59d1a inset;
+            right: 0;
+        }
+
+        .card__vendor-sr {
+            clip: rect(1px, 1px, 1px, 1px);
+            overflow: hidden;
+            position: absolute;
+            width: 1px;
+            height: 1px;
+        }
+
+        .card__texture {
+            animation-name: texture;
+            background-image: linear-gradient(-80deg, hsla(0, 0%, 100%, 0.3) 25%, hsla(0, 0%, 100%, 0) 45%);
+        }
+
+        /* Dark theme */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: hsl(var(--hue), 10%, 30%);
+                --fg: hsl(var(--hue), 10%, 90%);
+            }
+        }
+
+        /* Animation */
+        @keyframes rotate_500 {
+
+            from,
+            to {
+                animation-timing-function: ease-in;
+                box-shadow: 0 0 0 hsl(0, 0%, 80%),
+                    0.1rem 0 0 hsl(0, 0%, 100%),
+                    -0.2rem 0 0.75rem 0 hsla(0, 0%, 0%, 0.3);
+                transform: rotateY(-10deg);
+            }
+
+            25%,
+            75% {
+                animation-timing-function: ease-out;
+                box-shadow: 0 0 0 hsl(0, 0%, 80%),
+                    0 0 0 hsl(0, 0%, 100%),
+                    -0.25rem -0.05rem 1rem 0.15rem hsla(0, 0%, 0%, 0.3);
+                transform: rotateY(0deg);
+            }
+
+            50% {
+                animation-timing-function: ease-in;
+                box-shadow: -0.1rem 0 0 hsl(0, 0%, 80%),
+                    0 0 0 hsl(0, 0%, 100%),
+                    -0.3rem -0.1rem 1.5rem 0.3rem hsla(0, 0%, 0%, 0.3);
+                transform: rotateY(10deg);
+            }
+        }
+
+        @keyframes texture {
+
+            from,
+            to {
+                transform: translate3d(0, 0, 0);
+            }
+
+            50% {
+                transform: translate3d(-50%, 0, 0);
+            }
+        }
+    </style>
+
+
+</head>
+
+<body class="w-full bg-[#032a33]">
+    <nav class="flex items-center justify-between h-20 w-full bg-[#00000004] text-white px-4 lg:px-12">
+        <h1 class="logo font-bold text-xl lg:text-2xl">TrustEdge</h1>
+        <ul
+            class="hidden md:flex items-center justify-center space-x-6 lg:space-x-16 py-3 font-medium text-[#dcdcdc] px-4 lg:px-16 rounded-full">
+            <li class="hover:text-white cursor-pointer transition">Home</li>
+            <li class="hover:text-white cursor-pointer transition">Accounts</li>
+            <li class="hover:text-white cursor-pointer transition">Investments</li>
+            <li class="hover:text-white cursor-pointer transition">Services</li>
+            <li class="hover:text-white cursor-pointer transition">Help</li>
+        </ul>
+
+        <div class="buttons space-x-3 lg:space-x-6">
+            <a href="./register.html">
+                <button
+                    class="bg-[#0f172a] py-1 px-4 lg:px-7 border-[2px] border-[#ffffff5c] rounded-md hover:bg-[#275d97a0] transition text-sm lg:text-base">Register</button>
+            </a>
+            <a href="./login.html">
+                <button
+                    class="bg-[#0f172a] py-1 px-4 lg:px-7 border-[2px] border-[#ffffff5c] rounded-md hover:bg-[#275d97a0] transition text-sm lg:text-base">Login</button>
+            </a>
+        </div>
+    </nav>
+
+    <div class="main w-full flex flex-col items-center justify-center px-4">
+        <h1
+            class="heading text-2xl md:text-4xl lg:text-7xl text-white font-medium text-center mt-10 lg:mt-20 leading-snug">
+            The <b>Fast</b> and <b>Secure</b> Banking
+            <p class="mt-2 lg:mt-7">For Your Future</p>
+        </h1>
+
+        <p class="text-[#9c9c9c] text-base md:text-lg lg:text-[19px] text-center mt-6 lg:mt-14 font-medium max-w-xl">
+            Experience fast, safe, and digital-first banking tailored to your needs.
+        </p>
+
+        <div
+            class="flex flex-col sm:flex-row items-center mt-8 lg:mt-12 border-2 border-[#ffffff60] rounded-lg overflow-hidden max-w-lg w-full lg:w-auto">
+            <input type="text"
+                class="bg-[#275d97a0] pl-4 pr-4 py-3 w-full sm:w-80 placeholder:text-gray-50 placeholder:font-semibold text-gray-50 focus:bg-[#064180a0] transition shadow-lg font-medium text-sm md:text-base"
+                placeholder="Enter Email Address">
+            <button
+                class="bg-gradient-to-r from-[#102e4a] via-[#0f2f4d] to-[#102e4a] text-white px-6 py-3 font-medium hover:opacity-90 transition shadow-lg border-t-2 sm:border-t-0 sm:border-l-2 border-[#ffffff60] w-full sm:w-auto">
+                Get Started
+            </button>
+        </div>
+
+        <div
+            class="main-bottom grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-row mt-10 lg:mt-14 gap-8 lg:space-x-36 justify-center">
+            <div class="one text-center text-white">
+                <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold">40K+</h1>
+                <p class="mt-2 lg:mt-3 text-[#ccc] text-sm md:text-base">Peoples rely on us for secure transactions</p>
+            </div>
+
+            <div class="one text-center text-white">
+                <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold">250+</h1>
+                <p class="mt-2 lg:mt-3 text-[#ccc] text-sm md:text-base">Branches across India providing trusted
+                    services</p>
+            </div>
+
+            <div class="one text-center text-white">
+                <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold">100K+</h1>
+                <p class="mt-2 lg:mt-3 text-[#ccc] text-sm md:text-base">Secure transactions processed every day</p>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+    <section class="w-full lg:h-[100vh] bg-[#ececec] text-white mt-20 px-4 sm:px-8 lg:px-12 py-12">
+        <div class="inner bg-[#032a33] w-full lg:h-full rounded-3xl flex flex-col px-6 sm:px-10 lg:px-16 pb-10">
+
+            <div
+                class="head flex flex-col lg:flex-row lg:justify-between w-full lg:h-40 pt-6 lg:pt-12 space-y-6 lg:space-y-0">
+                <h1 class="font-normal text-3xl sm:text-4xl lg:text-5xl leading-snug">
+                    Browse our set of <br class="hidden sm:block"> Banking services
+                </h1>
+                <a href="./login.html">
+                    <button
+                        class="pl-5 pr-2 lg:pl-5 lg:pr-2 sm:px-6 h-12 sm:h-14 bg-white text-[#032a33] rounded-full flex items-center gap-3 font-semibold w-fit">
+                        Open Your Account
+                        <i
+                            class="flex items-center justify-center fa-solid fa-arrow-right text-white bg-[#032a33] h-9 w-9 sm:h-11 sm:w-11 rounded-full"></i>
+                    </button>
+
+                </a>
+            </div>
+
+            <div class="mid flex flex-col lg:flex-row justify-between items-stretch mt-8 lg:mt-12 gap-6 lg:space-x-8">
+                <div class="box-1 bg-[#55555532] w-full lg:w-1/2 h-auto lg:h-[180px] rounded-2xl py-6 px-6">
+                    <h1 class="text-2xl sm:text-3xl font-medium">Checking Accounts</h1>
+                    <p class="mt-3 text-gray-400 text-sm sm:text-[14px] leading-relaxed">
+                        Manage your everyday banking with ease. Enjoy zero balance options, instant transfers, and 24/7
+                        online access to your money.
+                    </p>
+                </div>
+
+                <div class="box-1 bg-[#55555532] w-full lg:w-1/2 h-auto lg:h-[180px] rounded-2xl py-6 px-6">
+                    <h1 class="text-2xl sm:text-3xl font-medium">Credit Cards</h1>
+                    <p class="mt-3 text-gray-400 text-sm sm:text-[14px] leading-relaxed">
+                        Get rewarded for every spend. Choose from a variety of credit cards with cashback, travel perks,
+                        and enhanced security features.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mid flex flex-col lg:flex-row justify-between items-stretch mt-6 lg:mt-8 gap-6 lg:space-x-8">
+                <div class="box-1 bg-[#55555532] w-full lg:w-1/3 h-auto lg:h-[180px] rounded-2xl py-6 px-6">
+                    <h1 class="text-2xl sm:text-3xl font-medium">Saving Accounts</h1>
+                    <p class="mt-3 text-gray-400 text-sm sm:text-[14px] leading-relaxed">
+                        Secure your future with our high-interest savings accounts. Flexible deposits, easy withdrawals,
+                        and financial growth made simple.
+                    </p>
+                </div>
+
+                <div class="box-1 bg-[#55555532] w-full lg:w-1/3 h-auto lg:h-[180px] rounded-2xl py-6 px-6">
+                    <h1 class="text-2xl sm:text-3xl font-medium">Investment Services</h1>
+                    <p class="mt-3 text-gray-400 text-sm sm:text-[14px] leading-relaxed">
+                        Grow your wealth with expert-backed investment options. From fixed deposits to mutual funds, we
+                        guide you every step.
+                    </p>
+                </div>
+
+                <div class="box-1 bg-[#55555532] w-full lg:w-1/3 h-auto lg:h-[180px] rounded-2xl py-6 px-6">
+                    <h1 class="text-2xl sm:text-3xl font-medium">Business Loans</h1>
+                    <p class="mt-3 text-gray-400 text-sm sm:text-[14px] leading-relaxed">
+                        Empower your business with quick approvals, low interest rates, and flexible repayment options
+                        tailored to your needs.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+    <section class="w-full bg-[#032a33] text-white mt-20 lg:py-16  px-6 sm:px-12 lg:px-24">
+        <div class="inner w-full flex flex-col lg:flex-row items-center justify-between gap-16 lg:gap-0">
+
+            <div class="left lg:w-1/2 flex flex-col space-y-6 text-center lg:text-left">
+                <h1 class="text-2xl sm:text-4xl lg:text-5xl font-bold leading-tight">
+                    Upgrade to a Smarter <br> Credit Card Experience
+                </h1>
+                <p class="text-gray-300 text-base sm:text-lg leading-relaxed">
+                    Enjoy cashback, exclusive travel perks, and world-class security
+                    with our premium credit cards. Whether shopping online or abroad,
+                    our cards are designed to give you rewards at every step.
+                    Fast approvals and 24/7 support included.
+                </p>
+                <div class="flex justify-center lg:justify-start">
+                    <button
+                        class="pl-5 pr-2 lg:pl-5 lg:pr-2  py-3 bg-white text-[#032a33] rounded-full font-semibold flex items-center gap-3 w-fit shadow-lg hover:opacity-90 transition">
+                        Apply Now
+                        <i
+                            class="fa-solid fa-arrow-right bg-[#032a33] text-white rounded-full h-9 w-9 flex items-center justify-center"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex justify-center lg:justify-end w-full lg:w-1/2">
+                <div class="card mr-0 lg:mr-36 lg:mt-auto mt-20">
+                    <div class="card__info">
+                        <div class="card__logo">MasterCard</div>
+                        <div class="card__chip">
+                            <svg class="card__chip-lines" role="img" width="20px" height="20px" viewBox="0 0 100 100"
+                                aria-label="Chip">
+                                <g opacity="0.8">
+                                    <polyline points="0,50 35,50" fill="none" stroke="#000" stroke-width="2"></polyline>
+                                    <polyline points="0,20 20,20 35,35" fill="none" stroke="#000" stroke-width="2">
+                                    </polyline>
+                                    <polyline points="50,0 50,35" fill="none" stroke="#000" stroke-width="2"></polyline>
+                                    <polyline points="65,35 80,20 100,20" fill="none" stroke="#000" stroke-width="2">
+                                    </polyline>
+                                    <polyline points="100,50 65,50" fill="none" stroke="#000" stroke-width="2">
+                                    </polyline>
+                                    <polyline points="35,35 65,35 65,65 35,65 35,35" fill="none" stroke="#000"
+                                        stroke-width="2"></polyline>
+                                    <polyline points="0,80 20,80 35,65" fill="none" stroke="#000" stroke-width="2">
+                                    </polyline>
+                                    <polyline points="50,100 50,65" fill="none" stroke="#000" stroke-width="2">
+                                    </polyline>
+                                    <polyline points="65,65 80,80 100,80" fill="none" stroke="#000" stroke-width="2">
+                                    </polyline>
+                                </g>
+                            </svg>
+                            <div class="card__chip-texture"></div>
+                        </div>
+                        <div class="card__type">Credit</div>
+                        <div class="card__number">
+                            <span class="card__digit-group">0123</span>
+                            <span class="card__digit-group">4567</span>
+                            <span class="card__digit-group">8901</span>
+                            <span class="card__digit-group">2345</span>
+                        </div>
+                        <div class="card__valid-thru" aria-label="Valid thru">Valid<br>thru</div>
+                        <div class="card__exp-date"><time datetime="2038-01">01/38</time></div>
+                        <div class="card__name" aria-label="Dee Stroyer">LIJO LEON</div>
+                        <div class="card__vendor" role="img" aria-labelledby="card-vendor">
+                            <span id="card-vendor" class="card__vendor-sr">Mastercard</span>
+                        </div>
+                        <div class="card__texture"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="w-full bg-[#ececec] text-white mt-20 py-20 px-6 sm:px-8 md:px-12">
+        <div class="inner bg-[#032a33] rounded-3xl px-6 sm:px-8 md:px-12 py-12 md:py-16">
+
+            <div class="text-center mb-10 md:mb-14">
+                <h1 class="text-4xl sm:text-5xl font-semibold">Our Services</h1>
+                <p class="text-gray-400 mt-4 text-base sm:text-lg max-w-xl sm:max-w-2xl mx-auto">
+                    Explore a wide range of banking solutions designed to support your financial journey.
+                    From saving smarter to securing loans, we’ve got you covered.
+                </p>
+            </div>
+
+            <div class="grid gap-6 sm:gap-8 md:gap-10 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+
+                <div class="bg-[#55555532] rounded-2xl p-6 sm:p-8 hover:bg-[#ffffff0a] transition">
+                    <i class="fa-solid fa-piggy-bank text-3xl sm:text-4xl text-[#E5E7EB]"></i>
+                    <h2 class="text-xl sm:text-2xl font-medium mt-4 sm:mt-5">Personal Banking</h2>
+                    <p class="text-gray-400 mt-2 sm:mt-3 text-sm sm:text-[15px] leading-relaxed">
+                        Manage your money with ease through our savings and checking accounts, offering
+                        instant transfers and secure access.
+                    </p>
+                </div>
+
+                <div class="bg-[#55555532] rounded-2xl p-6 sm:p-8 hover:bg-[#ffffff0a] transition">
+                    <i class="fa-solid fa-building-columns text-3xl sm:text-4xl text-[#E5E7EB]"></i>
+                    <h2 class="text-xl sm:text-2xl font-medium mt-4 sm:mt-5">Wealth Management</h2>
+                    <p class="text-gray-400 mt-2 sm:mt-3 text-sm sm:text-[15px] leading-relaxed">
+                        Grow your wealth with expert investment strategies, from fixed deposits to
+                        diverse portfolio management services.
+                    </p>
+                </div>
+
+                <div class="bg-[#55555532] rounded-2xl p-6 sm:p-8 hover:bg-[#ffffff0a] transition">
+                    <i class="fa-solid fa-briefcase text-3xl sm:text-4xl text-[#E5E7EB]"></i>
+                    <h2 class="text-xl sm:text-2xl font-medium mt-4 sm:mt-5">Business Solutions</h2>
+                    <p class="text-gray-400 mt-2 sm:mt-3 text-sm sm:text-[15px] leading-relaxed">
+                        Empower your enterprise with tailored loans, merchant services, and
+                        corporate account management.
+                    </p>
+                </div>
+
+                <div class="bg-[#55555532] rounded-2xl p-6 sm:p-8 hover:bg-[#ffffff0a] transition">
+                    <i class="fa-solid fa-credit-card text-3xl sm:text-4xl text-[#E5E7EB]"></i>
+                    <h2 class="text-xl sm:text-2xl font-medium mt-4 sm:mt-5">Digital Payments</h2>
+                    <p class="text-gray-400 mt-2 sm:mt-3 text-sm sm:text-[15px] leading-relaxed">
+                        Simplify your transactions with secure online payments, contactless cards,
+                        and mobile banking solutions.
+                    </p>
+                </div>
+
+                <div class="bg-[#55555532] rounded-2xl p-6 sm:p-8 hover:bg-[#ffffff0a] transition">
+                    <i class="fa-solid fa-hand-holding-dollar text-3xl sm:text-4xl text-[#E5E7EB]"></i>
+                    <h2 class="text-xl sm:text-2xl font-medium mt-4 sm:mt-5">Loans & Financing</h2>
+                    <p class="text-gray-400 mt-2 sm:mt-3 text-sm sm:text-[15px] leading-relaxed">
+                        Flexible personal, home, and auto loans designed with low interest rates
+                        and fast approvals to support your goals.
+                    </p>
+                </div>
+
+                <div class="bg-[#55555532] rounded-2xl p-6 sm:p-8 hover:bg-[#ffffff0a] transition">
+                    <i class="fa-solid fa-shield-halved text-3xl sm:text-4xl text-[#E5E7EB]"></i>
+                    <h2 class="text-xl sm:text-2xl font-medium mt-4 sm:mt-5">Insurance & Security</h2>
+                    <p class="text-gray-400 mt-2 sm:mt-3 text-sm sm:text-[15px] leading-relaxed">
+                        Protect your assets with insurance solutions and enjoy world-class banking
+                        security for peace of mind.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+
+    <section class="w-full bg-[#ececec] text-[#032a33] px-12 pb-28 py-8">
+        <div class="inner w-full max-w-7xl mx-auto text-center">
+
+            <h2 class="text-6xl font-semibold">Why Choose Us?</h2>
+            <p class="text-gray-600 mt-8 text-lg max-w-2xl mx-auto">
+                We’re redefining banking with customer-first solutions, modern technology,
+                benefits that make managing your money easier than ever.
+            </p>
+
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-12">
+
+                <div class="bg-[#032a33] text-white p-8 rounded-2xl shadow-lg">
+                    <i class="fa-solid fa-shield-halved text-4xl mb-5"></i>
+                    <h3 class="text-2xl font-semibold">Secure Banking</h3>
+                    <p class="mt-3 text-gray-400">
+                        Advanced security with encryption and fraud protection keeps your money safe 24/7.
+                    </p>
+                </div>
+
+                <div class="bg-[#032a33] text-white p-8 rounded-2xl shadow-lg">
+                    <i class="fa-solid fa-hand-holding-dollar text-4xl mb-5"></i>
+                    <h3 class="text-2xl font-semibold">Zero Hidden Charges</h3>
+                    <p class="mt-3 text-gray-400">
+                        Transparent pricing with no surprise fees — what you see is what you pay.
+                    </p>
+                </div>
+
+                <div class="bg-[#032a33] text-white p-8 rounded-2xl shadow-lg">
+                    <i class="fa-solid fa-users text-4xl mb-5"></i>
+                    <h3 class="text-2xl font-semibold">10M+ Customers</h3>
+                    <p class="mt-3 text-gray-400">
+                        Trusted by millions of users worldwide for safe and reliable banking services.
+                    </p>
+                </div>
+
+                <div class="bg-[#032a33] text-white p-8 rounded-2xl shadow-lg">
+                    <i class="fa-solid fa-headset text-4xl mb-5"></i>
+                    <h3 class="text-2xl font-semibold">24/7 Support</h3>
+                    <p class="mt-3 text-gray-400">
+                        Our expert team is here anytime you need help — chat, call, or email support.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <section class="w-full bg-gradient-to-r from-[#032a33] via-[#043844] to-[#032a33] text-white py-20 px-12 ">
+        <div
+            class="inner max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between text-center lg:text-left">
+
+            <!-- Left Content -->
+            <div class="lg:w-2/3 space-y-6">
+                <h2 class="text-4xl lg:text-6xl font-bold leading-tight">
+                    Ready to Experience <br> Smarter Banking?
+                </h2>
+                <p class="text-gray-300 text-lg max-w-2xl">
+                    Join thousands of customers who trust us with their money.
+                    Open your account in minutes and enjoy secure, digital-first banking with exclusive benefits.
+                </p>
+            </div>
+
+            <!-- Right Button -->
+            <div class="mt-10 lg:mt-0">
+                <button
+                    class="px-2 h-14 pl-7 bg-white text-[#032a33] rounded-full flex items-center justify-center gap-3 text-[20px] font-semibold">
+                    Get Started Now <i
+                        class="flex items-center justify-center fa-solid fa-arrow-right text-white bg-[#032a33] h-11 w-11 rounded-full"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <footer class="w-full bg-[#032a33] text-white pb-16 px-12 mt-20">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between gap-12">
+
+            <div class="lg:w-1/3 space-y-4">
+                <h2 class="text-2xl font-bold">TrustEdge</h2>
+                <p class="text-gray-400">
+                    Redefining banking with secure, digital-first solutions. Fast, reliable, and trusted by millions.
+                </p>
+                <div class="flex space-x-4 mt-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i
+                            class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i
+                            class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i
+                            class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i
+                            class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="lg:w-1/3 space-y-4">
+                <h2 class="text-2xl font-bold">Quick Links</h2>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#" class="hover:text-white transition">Home</a></li>
+                    <li><a href="#" class="hover:text-white transition">Accounts</a></li>
+                    <li><a href="#" class="hover:text-white transition">Investments</a></li>
+                    <li><a href="#" class="hover:text-white transition">Services</a></li>
+                    <li><a href="#" class="hover:text-white transition">Help</a></li>
+                </ul>
+            </div>
+
+            <div class="lg:w-1/3 space-y-4">
+                <h2 class="text-2xl font-bold">Contact Us</h2>
+                <p class="text-gray-400">Ernakulam, Kerala, India</p>
+                <p class="text-gray-400">Email: support@trustedge.com</p>
+                <p class="text-gray-400">Phone: +91 98765 43210</p>
+                <div class="mt-4">
+                    <button class="mt-2 w-full bg-[#275d97a0] py-2 rounded-lg hover:bg-[#064180a0] transition">Get In
+                        Touch</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-12 border-t border-gray-600 pt-6 text-center text-gray-500 text-sm">
+            &copy; 2025 TrustEdge. All rights reserved.
+        </div>
+    </footer>
+
+
+
+
+</body>
+
+</html>

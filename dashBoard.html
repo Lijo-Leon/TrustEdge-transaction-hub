@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrustEdge</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+    integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap"
+    rel="stylesheet">
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+    }
+  </style>
+</head>
+
+<body class="w-full bg-[#032a33]">
+  <nav class="flex items-center justify-between h-20 w-full bg-[#00000004] text-white px-4 lg:px-12">
+    <h1 class="logo font-bold text-xl sm:text-2xl">TrustEdge</h1>
+
+    <ul
+      class="hidden md:flex items-center justify-center space-x-6 lg:space-x-16 py-3 font-medium text-[#dcdcdc] px-4 lg:px-16 rounded-full">
+      <li class="hover:text-white cursor-pointer transition">Home</li>
+      <li class="hover:text-white cursor-pointer transition">Accounts</li>
+      <li class="hover:text-white cursor-pointer transition">Investments</li>
+      <li class="hover:text-white cursor-pointer transition">Services</li>
+      <li class="hover:text-white cursor-pointer transition">Help</li>
+    </ul>
+
+    <div class="buttons space-x-2 sm:space-x-6">
+      <button
+        class="bg-[#0f172a] py-1 px-4 sm:px-7 border-[2px] border-[#ffffff5c] rounded-md hover:bg-[#d41010bb] transition text-sm sm:text-base"
+        type="button" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div id="head" class="head px-4 lg:px-12 pt-8 lg:pt-12 pb-4">
+    <h1 class="text-white text-2xl sm:text-3xl lg:text-4xl font-extrabold">Welcome User</h1>
+  </div>
+
+  <div id="balanceAmount" class="px-4 lg:px-12 text-center lg:text-right space-y-7">
+    <h1 class="text-white text-2xl sm:text-3xl lg:text-4xl font-extrabold opacity-0 balance">Balance : Amount</h1>
+    <div id="buttons"
+      class="flex flex-wrap justify-center lg:justify-end gap-2 sm:gap-4">
+      <button
+        class="bg-[#0f172a] text-[#ccc] py-1 px-4 sm:px-7 border-[2px] border-[#ffffff5c] rounded-md hover:bg-[#243662] hover:text-white transition text-sm sm:text-base"
+        type="button" onclick="showDeposit()">Deposit</button>
+      <button
+        class="bg-[#0f172a] text-[#ccc] py-1 px-4 sm:px-7 border-[2px] border-[#ffffff5c] rounded-md hover:bg-[#243662] hover:text-white transition text-sm sm:text-base"
+        type="button" onclick="showWithdraw()">Withdraw</button>
+      <button
+        class="bg-[#0f172a] text-[#ccc] py-1 px-4 sm:px-7 border-[2px] border-[#ffffff5c] rounded-md hover:bg-[#243662] hover:text-white transition text-sm sm:text-base"
+        type="button" onclick="checkBalance()">Check Balance</button>
+      <button
+        class="bg-[#0f172a] text-[#ccc] py-1 px-4 sm:px-7 border-[2px] border-[#ffffff5c] rounded-md hover:bg-[#243662] hover:text-white transition text-sm sm:text-base"
+        type="button" onclick="history()">Transaction History</button>
+    </div>
+  </div>
+
+  <div id="window"
+    class="flex flex-col lg:flex-row lg:justify-center items-center gap-8 p-4 lg:p-12">
+    <div
+      class="deposit w-full lg:h-[250px] flex items-center justify-center lg:w-full bg-[#0f172a] p-6 sm:p-8 rounded-xl shadow-lg">
+      <h2 class="text-[#e3e3e3] text-center text-xl sm:text-2xl lg:text-4xl font-semibold mb-4">Please Select Your
+        Process!</h2>
+    </div>
+  </div>
+
+<script>
+    function logout() {
+        let logoutMsg = confirm("Are you sure you want to Logout?")
+        if (logoutMsg) {
+            window.location.href = 'index.html'
+        }
+    }
+
+    let storedData = JSON.parse(localStorage.getItem('userData'))
+    let displayName = document.getElementById('head')
+    displayName.innerHTML = `
+    <h1 class="text-white text-4xl font-extrabold">Welcome ${storedData.firstName + " " + storedData.lastName} </h1>
+    `
+
+
+
+
+
+
+    if (!storedData.balance) {
+        storedData.balance = 0
+        localStorage.setItem('userData', JSON.stringify(storedData))
+    }
+
+    function deposit() {
+        let amount = document.getElementById('depositAmount').value
+        let pass = document.getElementById('depositPassword').value
+
+        if (amount === "" || pass === "") {
+            alert("Please Enter the Password and the Amount to be Deposited !")
+        }
+
+        else {
+            let storedData = JSON.parse(localStorage.getItem('userData'))
+            let depositAmount = Number(amount)
+
+            if (pass === storedData.password) {
+                storedData.balance += depositAmount
+                localStorage.setItem('userData', JSON.stringify(storedData))
+                balanceAmount.innerHTML = `
+                
+                <h1 class="text-white text-4xl font-extrabold">Balance : Rs. ${storedData.balance}</h1>
+                <div id="buttons" class="space-x-4">
+            <button
+                class="bg-[#0f172a] text-[#ccc] py-1 px-7 border-[2px] border-[#ffffff5c] rounded-md hover:bg-[#243662] hover:text-white transition"
+                type="button" onclick="showDeposit()">Deposit</button>
+            <button
+                class="bg-[#0f172a] text-[#ccc] py-1 px-7 border-[2px] border-[#ffffff5c] rounded-md hover:bg-[#243662] hover:text-white transition"
+                type="button" onclick="showWithdraw()">Withdraw</button>
+            <button
+                class="bg-[#0f172a] text-[#ccc] py-1 px-7 border-[2px] border-[#ffffff5c] rounded-md hover:bg-[#243662] hover:text-white transition"
+                type="button" onclick="checkBalance()">Check Balance</button>
+            <button
+                class="bg-[#0f172a] text-[#ccc] py-1 px-7 border-[2px] border-[#ffffff5c] rounded-md hover:bg-[#243662] hover:text-white transition"
+                type="button" onclick="history()">Transaction History</button>
+                </div>`
+
+                let transactions = JSON.parse(localStorage.getItem("transactions")) || [];
+                let newTransaction = {
+                    date: new Date().toLocaleString(),
+                    type: "Deposit",
+                    amount: depositAmount,
+                    balance: storedData.balance
+                };
+
+                transactions.unshift(newTransaction);
+
+                localStorage.setItem("transactions", JSON.stringify(transactions));
+
+            }
+        }
+    }
+
+
+    function withdraw() {
+        let amount = document.getElementById('withdrawAmount').value
+        let pass = document.getElementById('withdrawPassword').value
+
+        if (amount == "" || pass == "") {
+            alert("Please Enter the Password and the Amount to be Deposited !")
+        }
+
+        else {
+            let storedData = JSON.parse(localStorage.getItem('userData'));
+            let withdrawAmount = Number(amount)
+
+            if (pass === storedData.password) {
+                if (withdrawAmount > storedData.balance) {
+                    document.getElementById('window').innerHTML = `
+                        <div class="deposit w-full lg:h-[250px] flex items-center justify-center lg:w-full bg-[#0f172a] p-8 rounded-xl shadow-lg ">
+                            <h2 class="text-[#e3e3e3] text-center text-4xl font-semibold mb-4">"Insufficcient Balance"</h2>
+                        </div>`
+                }
+
+                else {
+                    storedData.balance = storedData.balance - withdrawAmount
+                    localStorage.setItem('userData', JSON.stringify(storedData))
+                    balanceAmount.innerHTML = `
+                
+                    <h1 class="text-white text-4xl font-extrabold">Balance : Rs. ${storedData.balance}</h1>
+                    <div id="buttons" class="space-x-4">
+                        <button
+                            class="bg-[#0f172a] text-[#ccc] py-1 px-7 border-[2px] border-[#ffffff5c] rounded-md hover:bg-[#243662] hover:text-white transition"
+                            type="button" onclick="showDeposit()">Deposit</button>
+                        <button
+                            class="bg-[#0f172a] text-[#ccc] py-1 px-7 border-[2px] border-[#ffffff5c] rounded-md hover:bg-[#243662] hover:text-white transition"
+                            type="button" onclick="showWithdraw()">Withdraw</button>
+                        <button
+                            class="bg-[#0f172a] text-[#ccc] py-1 px-7 border-[2px] border-[#ffffff5c] rounded-md hover:bg-[#243662] hover:text-white transition"
+                            type="button" onclick="checkBalance()">Check Balance</button>
+                        <button
+                            class="bg-[#0f172a] text-[#ccc] py-1 px-7 border-[2px] border-[#ffffff5c] rounded-md hover:bg-[#243662] hover:text-white transition"
+                            type="button" onclick="history()">Transaction History</button>
+                    </div>`
+                    let transactions = JSON.parse(localStorage.getItem("transactions")) || [];
+
+                    let newTransaction = {
+                        date: new Date().toLocaleString(),
+                        type: "Withdraw",
+                        amount: withdrawAmount, 
+                        balance: storedData.balance
+                    };
+
+                    transactions.unshift(newTransaction);
+
+                    localStorage.setItem("transactions", JSON.stringify(transactions));
+
+                }
+            }
+        }
+    }
+
+
+
+    function checkBalance() {
+        let storedData = JSON.parse(localStorage.getItem('userData'));
+
+        document.getElementById('window').innerHTML = `
+        <div class="deposit w-full lg:h-[250px] flex items-center justify-center lg:w-full bg-[#0f172a] p-8 rounded-xl shadow-lg ">
+            <h2 class="text-[#e3e3e3] text-center text-4xl font-semibold mb-4">Your Current Balance is Rs. ${storedData.balance} /-</h2>
+        </div>`
+    }
+
+    function showDeposit() {
+        document.getElementById('window').innerHTML = `
+        <div class="deposit w-full lg:w-full bg-[#0f172a] p-8 rounded-xl shadow-lg ">
+            <h2 class="text-white text-2xl font-bold mb-4">Deposit</h2>
+            <form id="depositForm" class="space-y-4 w-full flex flex-col items-center">
+                <div class="w-full">
+                    <input type="number" placeholder="Enter Amount" id="depositAmount"
+                        class="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-xl text-white placeholder-white/50 focus:border-[#b2b2b2] focus:bg-white/10 outline-none transition-all duration-200">
+                </div>
+                <div class="w-full">
+                    <input type="password" placeholder="Enter Password" id="depositPassword"
+                        class="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-xl text-white placeholder-white/50 focus:border-[#b2b2b2] focus:bg-white/10 outline-none transition-all duration-200">
+                </div>
+                <button type="button" onclick="deposit()"
+                    class="w-1/2 bg-[#275d97] hover:bg-[#1f4970] text-white font-medium py-3 rounded-xl transition-all duration-200">
+                    Deposit
+                </button>
+            </form>
+        </div>`
+    }
+
+    function showWithdraw() {
+        document.getElementById('window').innerHTML = `
+        <div class="deposit w-full lg:w-full bg-[#0f172a] p-8 rounded-xl shadow-lg ">
+            <h2 class="text-white text-2xl font-bold mb-4">Withdraw</h2>
+            <form id="depositForm" class="space-y-4 w-full flex flex-col items-center">
+                <div class="w-full">
+                    <input type="number" placeholder="Enter Amount" id="withdrawAmount"
+                        class="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-xl text-white placeholder-white/50 focus:border-[#b2b2b2] focus:bg-white/10 outline-none transition-all duration-200">
+                </div>
+                <div class="w-full">
+                    <input type="password" placeholder="Enter Password" id="withdrawPassword"
+                        class="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-xl text-white placeholder-white/50 focus:border-[#b2b2b2] focus:bg-white/10 outline-none transition-all duration-200">
+                </div>
+                <button type="button" onclick="withdraw()"
+                    class="w-1/2 bg-[#d41010] hover:bg-[#a30c0c] text-white font-medium py-3 rounded-xl transition-all duration-200">
+                    Withdraw
+                </button>
+            </form>
+        </div>`
+    }
+
+    function history() {
+        let transactions = JSON.parse(localStorage.getItem("transactions")) || [];
+
+        let rows = transactions.map(tx => `
+        <tr class="border-b border-white/10">
+            <td class="text-[#ccc] py-5 px-3">${tx.date}</td>
+            <td class="text-[#ccc] py-5 px-3">${tx.type}</td>
+            <td class="text-[#ccc] py-5 px-3">Rs. ${tx.amount}</td>
+            <td class="text-[#ccc] py-5 px-3">Rs. ${tx.balance}</td>
+        </tr>
+    `).join("");
+
+        document.getElementById('window').innerHTML = `
+        <div class="w-[900px] lg:w-full bg-[#0f172a] p-8 rounded-xl shadow-lg text-white overflow-auto lg:scale-100 scale-[0.4] -mt-40 lg:mt-0">
+            <h1 class="text-[#e3e3e3] text-center text-4xl font-semibold mb-10">Your Transaction History</h1>
+            <table class="w-full text-left text-white">
+                <thead class="border-b border-white/20">
+                    <tr class="">
+                        <th class="py-2 pb-6 px-3 font-bold lg:text-[20px]">Date</th>
+                        <th class="py-2 pb-6 px-3 font-bold lg:text-[20px]">Type</th>
+                        <th class="py-2 pb-6 px-3 font-bold lg:text-[20px]">Amount</th>
+                        <th class="py-2 pb-6 px-3 font-bold lg:text-[20px]">Balance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${rows || `<tr><td colspan="4" class="text-center py-4">No transactions yet</td></tr>`}
+                </tbody>
+            </table>
+        </div>
+    `;
+    }
+
+
+</script></body>
+</html>

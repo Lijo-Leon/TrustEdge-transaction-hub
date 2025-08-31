@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustEdge | Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .bg-hero {
+            background: linear-gradient(135deg, #032a33 0%, #043844 100%);
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-image {
+            background-image: url('./images/main-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        input:focus {
+            box-shadow: 0 0 0 2px #00ffff;
+        }
+
+        .gradient-btn {
+            background: linear-gradient(to right, #064180, #0f2f4d);
+        }
+
+        .gradient-btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-hero relative">
+
+
+    <div class="min-h-screen flex items-center justify-center p-4 lg:p-8 relative z-10">
+        <div class="glass-effect rounded-2xl max-w-6xl lg:max-w-4xl w-full overflow-hidden shadow-2xl p-3">
+            <div class="flex flex-col lg:flex-row lg:justify-between min-h-[600px]">
+
+                <div class="w-full lg:w-1/2 flex items-center justify-center p-6 lg:p-12 order-2 lg:order-1">
+                    <div class="w-full max-w-sm">
+                        <div class="mb-8">
+                            <h1 class="text-2xl lg:text-3xl font-bold text-white mb-2">
+                                Welcome Back
+                            </h1>
+                            <p class="text-white/60 text-sm">Sign in to your account to continue</p>
+                        </div>
+
+                        <form class="space-y-4">
+                            <input type="email" placeholder="Your Email" id="userEmail"
+                                class="w-full px-4 py-3 bg-[#043844]/30 border border-cyan-400/20 rounded-xl text-white placeholder-white/50 focus:border-cyan-400 focus:bg-[#043844]/50 outline-none transition-all duration-200">
+
+                            <input type="password" placeholder="Password" id="userPassword"
+                                class="w-full px-4 py-3 bg-[#043844]/30 border border-cyan-400/20 rounded-xl text-white placeholder-white/50 focus:border-cyan-400 focus:bg-[#043844]/50 outline-none transition-all duration-200">
+
+                            <div class="flex items-center justify-between text-sm">
+                                <label class="flex items-center text-white/70">
+                                    <input type="checkbox" class="w-4 h-4 mr-2 rounded border-white/20 bg-white/5">
+                                    Remember me
+                                </label>
+                                <a href="#" class="text-cyan-400 hover:text-white">Forgot password?</a>
+                            </div>
+
+                            <button type="submit" onclick="login(event)"
+                                class="w-full gradient-btn text-white font-medium py-3 px-4 rounded-xl transition-all duration-200 shadow-lg hover:shadow-xl mt-6">
+                                SIGN IN
+                            </button>
+
+                            <div class="text-sm text-white/60">
+                                Don't have an account?
+                                <a href="register.html" class="text-cyan-400 hover:text-white font-medium">Create
+                                    Account</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-[400px] relative order-1 lg:order-2">
+                    <div class="hero-image h-64 lg:h-full w-full relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent">
+                        </div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <h2 class="text-xl lg:text-2xl font-bold mb-2">Welcome Back!</h2>
+                            <p class="text-sm opacity-80">Securely access your account and manage your finances.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function login(event) {
+            event.preventDefault();
+
+            let email = userEmail.value;
+            let password = userPassword.value;
+
+            if (email == "" || password == "") {
+                alert("Please Fill the Form");
+            } else {
+                let storedData = JSON.parse(localStorage.getItem('userData'));
+
+                if (storedData.email === email) {
+                    if (storedData.password === password) {
+                        alert("Login Successful");
+                        window.location.href = 'dashBoard.html';
+                    } else {
+                        alert("Incorrect Password");
+                    }
+                } else {
+                    alert('Invalid User');
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>
